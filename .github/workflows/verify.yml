@@ -1,0 +1,112 @@
+name: Finite checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  import:
+    if: github.event.created && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    outputs:
+      revision: ${{ steps.publish.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: publish
+        name: Import pinned public archive and tag the source snapshot
+        run: |
+          set -euo pipefail
+          test ! -e replication
+          echo '57e001b59896b2ea4e23baef3cda8e3bb301b446c3e577bab90f5df005ce378c  The_Forth_Verification.zip' > ARCHIVE.sha256
+          for url in 'https://ihatov-research-lab.skillfulpecan32.chatgpt.site/downloads/The_Forth_Verification.zip' 'https://zenodo.org/records/25440777/files/The_Forth_Verification.zip?download=1'; do
+            if curl -fsSL --retry 2 --max-time 60 "$url" -o The_Forth_Verification.zip && sha256sum -c ARCHIVE.sha256; then break; fi
+          done
+          sha256sum -c ARCHIVE.sha256
+          unzip -q The_Forth_Verification.zip -d replication
+          cat > README.md <<'DOC'
+          # The cost of joining Hamming repairs of directed walks
+          
+          [![Finite checks](https://github.com/daindain08-create/The-Forth/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/daindain08-create/The-Forth/actions/workflows/verify.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25440777.svg)](https://doi.org/10.5281/zenodo.25440777)
+          
+          [dinastand](https://orcid.org/0009-0008-5871-5451) · IHATOV RESEARCH LAB · [Research page / 論文・日本語資料](https://ihatov-research-lab.skillfulpecan32.chatgpt.site/publications/the-forth/)
+          
+          How much can a cut reduce the cost of repairing a directed walk? Inspect the example 302313023 and replay four suites.
+          
+          有向ウォークを途中で分けたときの修復費用を調べます。例の列を4文字目または5文字目で切ると費用が4減ります。[手順](replication/START_JA.txt) から各検算をたどれます。
+          
+          ## Reproduce / 再現手順
+          
+          Linux · Python 3.10+ · GNU C++17 · OpenMP. Keep Python assertions enabled. Run from the repository root.
+          
+              cd replication
+              sha256sum -c SHA256SUMS.txt
+              python3 -B cuts.py 302313023
+              python3 -B verification/replay.py
+          
+          [Scope and original instructions](replication/README.md) · [Archive](The_Forth_Verification.zip) · [SHA-256](ARCHIVE.sha256)
+          
+          The checks reproduce finite computations. General claims depend on the arguments in the paper. 有限範囲の検算です。一般の場合の証明は論文を参照してください。
+          
+          ## Citation and reuse / 引用と利用条件
+          
+          dinastand (2026). *The cost of joining Hamming repairs of directed walks*. R1, Zenodo. https://doi.org/10.5281/zenodo.25440777
+          
+          [MIT](replication/LICENSE-MIT.txt) for verification code · [CC BY 4.0](replication/LICENSE.txt) for documentation and reference data. See the original notices for scope.
+          DOC
+          cat > CITATION.cff <<'CFF'
+          cff-version: 1.2.0
+          message: "Please cite the preprint when using these replication materials."
+          title: "The cost of joining Hamming repairs of directed walks"
+          authors:
+            - family-names: dinastand
+              orcid: "https://orcid.org/0009-0008-5871-5451"
+          version: "R1"
+          doi: "10.5281/zenodo.25440777"
+          repository-code: "https://github.com/daindain08-create/The-Forth"
+          url: "https://ihatov-research-lab.skillfulpecan32.chatgpt.site/publications/the-forth/"
+          preferred-citation:
+            type: report
+            title: "The cost of joining Hamming repairs of directed walks"
+            authors:
+              - family-names: dinastand
+                orcid: "https://orcid.org/0009-0008-5871-5451"
+            year: 2026
+            publisher:
+              name: Zenodo
+            version: "R1"
+            doi: "10.5281/zenodo.25440777"
+            notes: Preprint
+          CFF
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f replication README.md CITATION.cff ARCHIVE.sha256 The_Forth_Verification.zip
+          git commit -m 'Import R1 verification files from 10.5281/zenodo.25440777'
+          git tag R1
+          git push --atomic origin HEAD:main refs/tags/R1
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  replay:
+    needs: import
+    if: always() && (needs.import.result == 'success' || needs.import.result == 'skipped')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.import.outputs.revision || github.sha }}
+          persist-credentials: false
+      - name: Match archive and expanded source files
+        run: |
+          echo '57e001b59896b2ea4e23baef3cda8e3bb301b446c3e577bab90f5df005ce378c  The_Forth_Verification.zip' | sha256sum -c -
+          unzip -q The_Forth_Verification.zip -d original
+          diff -qr original replication
+      - name: Replay finite computations
+        working-directory: replication
+        env:
+          OMP_NUM_THREADS: '2'
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          python3 -B cuts.py 302313023
+          python3 -B verification/replay.py
