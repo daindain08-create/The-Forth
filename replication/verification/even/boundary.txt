@@ -1,0 +1,2 @@
+n6 exact all lengths 1101 1101 12 452304523012301230|230123012304523045
+Even n=6..64. Witness costs and the two missing entries verified.

@@ -1,0 +1,43 @@
+[maximum]
+Verification files match the manifest.
+boundary.txt matched
+2 pairs 2 mx 1 classes 1
+3 pairs 1236 mx 2 classes 1
+4 pairs 2098994 mx 4 classes 1
+all4.csv 11
+direct.csv 61
+filter.csv 2
+infinite.csv 9
+orbits.csv 3
+short.csv 4
+small.csv 2
+triples.csv 61
+PASS 8 tables
+anchors.txt matched
+audit.txt matched
+Unreduced four-vertex enumeration matched all recorded rows by digest.
+examples.txt matched
+screen5.csv matched
+costs5.csv matched
+All checks passed.
+[second]
+matched girth.csv
+matched six.csv
+matched states.csv
+matched witness.csv
+[even]
+manifest OK
+OK count6.txt
+OK pass6.txt
+OK exact6.txt
+OK tested_pairs6.csv
+OK stress.csv
+OK boundary.txt
+PASS
+[third]
+PASS witness.csv 30 rows 7c168b7314f2158d44751b0aeb7f2b3c8167e5ff453ce409aadeb768f29555cd
+PASS full.csv 4 rows 35752bc8984cd1c6f00e1429f47e8044dfbcfc3c34fe3e1f29b4cf0413ce4e40
+Opening, two optimal cuts, changed endpoints, five window positions: PASS
+Tables and counts after the six-vertex filter: PASS
+Permitted arcs, skip patterns and the even graph exponent through order 64: PASS
+PASS all four R1 suites and manuscript checks

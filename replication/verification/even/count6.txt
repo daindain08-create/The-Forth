@@ -1,0 +1,7 @@
+degree_sorted 126200827
+essential 57366997447
+primitive 47024942643
+periodic_from_13_exact 98280
+periodic_start_gt_13 166680
+passing_G_labeled 7920
+passing_sorted 140

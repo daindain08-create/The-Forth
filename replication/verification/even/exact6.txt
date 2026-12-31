@@ -1,0 +1,17 @@
+G 01 02 03 12 14 24 32 45 50 53 w 720 exponent 17 eligible 
+G 01 02 03 12 24 34 45 50 51 w 720 exponent 17 eligible 13 32
+G 01 02 12 13 23 34 40 45 52 w 720 exponent 17 eligible 05 51
+G 01 02 12 13 23 34 45 50 w 720 exponent 25 eligible 
+G 01 02 12 13 24 34 35 45 50 w 720 exponent 17 eligible 14
+G 01 02 12 13 24 34 45 50 w 720 exponent 18 eligible 03 14
+G 01 02 12 13 24 35 45 50 w 720 exponent 17 eligible 14 23 34
+G 01 02 12 23 34 35 40 51 w 720 exponent 17 eligible 41 45 50
+G 01 02 12 23 34 40 45 51 w 720 exponent 18 eligible 41 52
+G 01 02 12 23 34 45 50 w 720 exponent 26 eligible 13 51
+G 01 02 13 24 34 45 50 w 720 exponent 18 eligible 03 12 14 23
+labeled counts by M among candidates [(1, 24480), (10, 4320), (12, 2880), (18, 720)]
+M 12 G 01 02 13 24 34 45 50 additional 03 12 14 23
+M 12 G 01 02 13 24 34 45 50 additional 03 12 23
+M 12 G 01 02 13 24 34 45 50 additional 12 14 23
+M 12 G 01 02 13 24 34 45 50 additional 12 23
+M 18 G 01 02 12 23 34 45 50 additional 13 51

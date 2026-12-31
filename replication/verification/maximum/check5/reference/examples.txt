@@ -1,0 +1,16 @@
+two-leg test: U=0, d(2,0)+d(0,3)=4>3, all length-5 pairs incident to 0 present, (2,3) absent
+same cycle lengths: W4 options=2, W4+13 options=0
+W4: alternating worst-case words checked t=1..40, 3023|13023 costs 0,1,5
+W 4 table OK, B 4 F 5 length 9
+W 5 table OK, B 10 F 11 length 21
+W 6 table OK, B 18 F 19 length 37
+W 7 table OK, B 28 F 29 length 57
+W 8 table OK, B 40 F 41 length 81
+W 9 table OK, B 54 F 55 length 109
+W 10 table OK, B 70 F 71 length 141
+W 11 table OK, B 88 F 89 length 177
+W 12 table OK, B 108 F 109 length 217
+W 13 table OK, B 130 F 131 length 261
+W 14 table OK, B 154 F 155 length 309
+W 15 table OK, B 180 F 181 length 361
+W 16 table OK, B 208 F 209 length 417

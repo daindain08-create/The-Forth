@@ -1,0 +1,12 @@
+Licensing / ライセンス
+Copyright (c) 2026 dinastand
+
+The English and Japanese manuscripts, reference tables, logs, and explanatory
+materials are licensed under Creative Commons Attribution 4.0 International
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+The verification source code (*.py, *.cpp, *.inc) is licensed under the MIT
+License; see LICENSE-MIT.txt. Explanatory materials and data are not assigned
+the MIT License by this notice.
+
+英語・日本語の論文、参照表、実行記録、説明資料は CC BY 4.0、
+検算用ソースコード（*.py、*.cpp、*.inc）は MIT ライセンスです。

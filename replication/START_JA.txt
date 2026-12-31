@@ -1,0 +1,26 @@
+The Forth　検算プログラムと参照データ
+有向歩道のハミング修復における接合費用　｜　dinastand　｜　2026年12月20日
+
+ZIPを展開し、このファイルのあるフォルダーで実行します。ネット接続は不要です。
+
+■ 論文冒頭の例を試す　Python 3.10以降、標準ライブラリのみ
+    python3 cuts.py 302313023
+
+cut は左片の文字数です。cut が5の行では、全体の修復費用は5、左は1、右は0です。
+別々に直したときの節約は4です。cut が4の行でも4になります。
+同じグラフで入力を変えられます。次は図6の例です。
+    python3 cuts.py 3023130230230
+
+■ 本文の例、集計、局所条件を照合する　Python 3.10以降
+    python3 -B verification/manuscript_checks.py
+
+■ 4組の検算を再実行する　Linux、Python 3.10以降、g++（C++17とOpenMP対応）
+    python3 -B verification/replay.py
+
+Pythonの最適化は無効にしてください。成功時は末尾に PASS all four R1 suites and manuscript checks と出ます。
+replay.log は再実行記録です。verification/README.md に検算の範囲があります。
+R1 は計算資料の版です。付録Aの4頂点の第2最大値は列挙結果に基づきます。
+有限例の検算によって任意の頂点数に対する一般の証明を代替することはできません。
+
+■ ファイル整合性の確認（Linux）
+    sha256sum -c SHA256SUMS.txt

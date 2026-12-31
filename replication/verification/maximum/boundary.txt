@@ -1,0 +1,13 @@
+W4 orbit size 24 contains (4742,23174)
+0131 (2, ['0123', '0230'])
+302 (0, ['302'])
+0131302 (4, ['0123012', '2302302', '3012302'])
+302313023 (5, ['023023023', '123023023', '230123023', '301230123', '302301230', '302302301', '302302302'])
+Endpoint checks in G^3, H^2, H^4 and G^4 passed
+2 cuts with legal right 7 cumulative failures if i=k 0
+3 cuts with legal right 20 cumulative failures if i=k 0
+4 cuts with legal right 45 cumulative failures if i=k 0
+5 cuts with legal right 92 cumulative failures if i=k 0
+6 cuts with legal right 174 cumulative failures if i=k 0
+7 cuts with legal right 321 cumulative failures if i=k 1
+failures (left,right,left_optimum,k) [('0131', '302', '0123', 2)]
